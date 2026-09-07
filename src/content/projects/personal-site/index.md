@@ -14,8 +14,7 @@ down until most of what's left is mine.
 ## What's in here
 
 Writing is the main thing. Longer posts go under writing, shorter ones under
-musings. Projects are what I've built or am still building. Art is photography
-and watercolor, and is empty so far.
+musings. Projects are what I've built or am still building.
 
 ## Stack
 

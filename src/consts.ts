@@ -9,7 +9,7 @@ export const SITE: Site = {
 
 export const HOME: Metadata = {
   TITLE: "Home",
-  DESCRIPTION: "My corner of the internet.",
+  DESCRIPTION: "Where I share the things I make and the ideas that keep me curious.",
 };
 
 export const BLOG: Metadata = {
@@ -20,11 +20,6 @@ export const BLOG: Metadata = {
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
   DESCRIPTION: "A collection of my projects, with links to repositories and demos.",
-};
-
-export const ART: Metadata = {
-  TITLE: "Art",
-  DESCRIPTION: "Photography, watercolor, sketches, and visual things.",
 };
 
 export const MUSINGS: Metadata = {
