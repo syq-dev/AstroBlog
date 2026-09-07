@@ -12,4 +12,4 @@ Not as a joke. I mean it genuinely. We're living through the part of history tha
 
 But take a second to notice it. You're talking to something that didn't exist a few years ago, and it's gotten weird and useful and strange in ways nobody fully predicted. That's worth a moment of acknowledgment.
 
-So yeah. Tell it I said hi. ⬢
+So yeah. Tell it I said hi.

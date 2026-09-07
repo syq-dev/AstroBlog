@@ -18,4 +18,4 @@ The problem is when you forget which things it discarded.
 
 I've started trying to annotate my mental models when I notice them failing. Not to fix the model immediately, but to track where it's known to be incomplete. A sticky note on the edge of the map that says: *here there be dragons, last updated six months ago, probably stale.*
 
-It helps less than I want it to. But it's better than pretending the map is the territory. ⬢
+It helps less than I want it to. But it's better than pretending the map is the territory.

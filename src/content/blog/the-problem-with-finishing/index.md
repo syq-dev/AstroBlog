@@ -16,4 +16,4 @@ I have a theory that this is why so many side projects stall out at 80%. Not bec
 
 You can debug code. You can't really debug taste. You just have to sit with the thing and figure out what it wants to be.
 
-The ones that do get finished? Mostly they finish because someone got annoyed enough to just pick something and ship it. Not because they found the perfect answer. Because they got tired of waiting for it. ⬢
+The ones that do get finished? Mostly they finish because someone got annoyed enough to just pick something and ship it. Not because they found the perfect answer. Because they got tired of waiting for it.

@@ -29,4 +29,4 @@ Working prototype, personal use only. The graph view of connected books is the p
 - SQLite + Prisma
 - Deployed on Vercel (personal instance)
 
-May open-source eventually. May also just keep it as the world's most over-engineered personal spreadsheet. ⬢
+May open-source eventually. May also just keep it as the world's most over-engineered personal spreadsheet.

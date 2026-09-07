@@ -18,4 +18,4 @@ This site is my tab manager.
 
 Every post here is a tab I've finally decided is worth keeping open. Every project is a prototype I didn't delete. The musings are the links I sent to myself at 11pm with no context. The art section is the stuff that doesn't fit anywhere else but I can't bring myself to close.
 
-If you came here looking for a focused person with a clear thesis: I'm sorry. Wrong tab. ⬢
+If you came here looking for a focused person with a clear thesis: I'm sorry. Wrong tab.

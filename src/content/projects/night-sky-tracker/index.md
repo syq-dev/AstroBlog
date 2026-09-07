@@ -27,4 +27,4 @@ Core logging and moon phase data are working. The visibility planner is half-bui
 - Astronomy Engine for ephemeris calculations
 - No backend — everything runs on device
 
-Planning to ship a TestFlight build before summer. ⬢
+Planning to ship a TestFlight build before summer.
