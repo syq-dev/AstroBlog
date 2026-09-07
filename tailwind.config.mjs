@@ -2,6 +2,7 @@ import defaultTheme from "tailwindcss/defaultTheme";
 
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: ["class"],
   content: [
     "./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}",
   ],
@@ -11,15 +12,20 @@ export default {
         sans: ["Inter", ...defaultTheme.fontFamily.sans],
         serif: ["Lora", ...defaultTheme.fontFamily.serif],
       },
+      // Every token resolves through a CSS variable, so flipping the palette on
+      // html.dark re-themes every existing utility without a single dark: variant.
       colors: {
-        paper: "#fcfbf9",
-        rule: "#e7e4df",
+        paper: "rgb(var(--c-paper) / <alpha-value>)",
+        rule: "rgb(var(--c-rule) / <alpha-value>)",
         ink: {
-          DEFAULT: "#1b1b1b",
-          muted: "#6f6b66",
-          faint: "#a39e98",
+          DEFAULT: "rgb(var(--c-ink) / <alpha-value>)",
+          muted: "rgb(var(--c-ink-muted) / <alpha-value>)",
+          faint: "rgb(var(--c-ink-faint) / <alpha-value>)",
         },
-        accent: "#ee6c4d",
+        accent: {
+          DEFAULT: "rgb(var(--c-accent) / <alpha-value>)",
+          strong: "rgb(var(--c-accent-strong) / <alpha-value>)",
+        },
       },
     },
   },

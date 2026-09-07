@@ -2,9 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --c-paper: 252 251 249;
+  --c-rule: 231 228 223;
+  --c-ink: 27 27 27;
+  --c-ink-muted: 111 107 102;
+  --c-ink-faint: 163 158 152;
+  --c-accent: 238 108 77;
+  --c-accent-strong: 205 55 20;
+  color-scheme: light;
+}
+
+/* Warm near-black rather than pure black, to match the warm off-white. The
+   accent lifts a little because #ee6c4d reads harsh on a dark ground. */
+html.dark {
+  --c-paper: 20 20 19;
+  --c-rule: 47 45 42;
+  --c-ink: 232 230 227;
+  --c-ink-muted: 154 149 142;
+  --c-ink-faint: 112 107 101;
+  --c-accent: 242 133 106;
+  --c-accent-strong: 242 133 106;
+  color-scheme: dark;
+}
+
 html {
   overflow-y: scroll;
-  color-scheme: light;
 }
 
 html,
@@ -29,7 +52,7 @@ body {
 
 header {
   @apply sticky top-0 z-40;
-  background-color: theme(colors.paper);
+  background-color: rgb(var(--c-paper));
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
   transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1),
@@ -41,7 +64,7 @@ header {
 html.scrolled header {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
-  box-shadow: 0 1px 0 theme(colors.rule);
+  box-shadow: 0 1px 0 rgb(var(--c-rule));
 }
 
 .site-hex {
@@ -55,9 +78,18 @@ html.scrolled .site-hex {
 }
 
 /* Below sm the wordmark (~160px) + hex + nav overflows a 320px viewport,
-   so the hex carries the identity on its own there. */
+   so the hex carries the identity on its own there.
+
+   logomain.png is a single-color mask (ink on transparency, no light pixels),
+   so painting it through mask-image lets it follow --c-ink in both themes
+   instead of staying black and vanishing on the dark ground. 5643x987 is a
+   5.717:1 aspect, hence the width. */
 .site-wordmark {
-  @apply hidden sm:block h-7 w-auto;
+  @apply hidden sm:block h-7;
+  width: 10.005rem;
+  background-color: rgb(var(--c-ink));
+  -webkit-mask: url("/logomain.png") no-repeat left center / contain;
+  mask: url("/logomain.png") no-repeat left center / contain;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   transform-origin: left center;
 }
@@ -90,13 +122,29 @@ footer {
 }
 
 article {
-  @apply max-w-full prose prose-neutral;
+  @apply max-w-full prose;
   @apply prose-img:mx-auto prose-img:my-auto prose-img:rounded;
-  @apply prose-headings:font-sans prose-headings:font-semibold prose-headings:text-ink;
+  @apply prose-headings:font-sans prose-headings:font-semibold;
   @apply prose-p:font-serif prose-li:font-serif prose-blockquote:font-serif;
-  @apply prose-p:text-ink/85 prose-li:text-ink/85;
   font-size: 1.125rem;
   line-height: 1.7;
+
+  --tw-prose-body: rgb(var(--c-ink) / 0.85);
+  --tw-prose-headings: rgb(var(--c-ink));
+  --tw-prose-lead: rgb(var(--c-ink) / 0.85);
+  --tw-prose-links: rgb(var(--c-ink));
+  --tw-prose-bold: rgb(var(--c-ink));
+  --tw-prose-counters: rgb(var(--c-ink-muted));
+  --tw-prose-bullets: rgb(var(--c-ink-faint));
+  --tw-prose-hr: rgb(var(--c-rule));
+  --tw-prose-quotes: rgb(var(--c-ink));
+  --tw-prose-quote-borders: rgb(var(--c-rule));
+  --tw-prose-captions: rgb(var(--c-ink-muted));
+  --tw-prose-code: rgb(var(--c-ink));
+  --tw-prose-pre-code: rgb(var(--c-ink));
+  --tw-prose-pre-bg: rgb(var(--c-rule) / 0.4);
+  --tw-prose-th-borders: rgb(var(--c-rule));
+  --tw-prose-td-borders: rgb(var(--c-rule));
 }
 
 @layer utilities {
@@ -106,7 +154,7 @@ article {
     @apply transition-colors duration-200 ease-in-out;
   }
   article a:hover {
-    @apply text-accent decoration-accent/40;
+    @apply text-accent-strong decoration-accent/40;
   }
 }
 
@@ -118,3 +166,19 @@ article {
 .animate.show {
   @apply opacity-100 translate-y-0;
 }
+
+.theme-toggle {
+  @apply flex items-center justify-center size-8 -mr-1 rounded;
+  @apply text-ink-muted hover:text-accent-strong;
+  @apply transition-colors duration-200 ease-in-out;
+}
+
+.theme-toggle svg {
+  @apply size-4;
+}
+
+/* Show the icon for the theme the button switches *to*. */
+.theme-toggle .icon-dark { @apply block; }
+.theme-toggle .icon-light { @apply hidden; }
+html.dark .theme-toggle .icon-dark { @apply hidden; }
+html.dark .theme-toggle .icon-light { @apply block; }

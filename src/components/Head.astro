@@ -30,6 +30,7 @@ const { title, description, image = "/og.png" } = Astro.props;
 <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/x-icon" href="/favicon-light.svg">
 <meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#fcfbf9" />
 
 <!-- Font preloads -->
 <link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin/>
@@ -79,12 +80,47 @@ const { title, description, image = "/og.png" } = Astro.props;
 </script>
 
 <script is:inline>
+  // Runs before first paint so the correct palette is on <html> from the start;
+  // deferring this to DOMContentLoaded produces a flash of the wrong theme.
+  function storedTheme() {
+    try {
+      const t = localStorage.getItem("theme");
+      return t === "light" || t === "dark" ? t : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function systemTheme() {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#141413" : "#fcfbf9");
+  }
+
+  applyTheme(storedTheme() ?? systemTheme());
+
   function init() {
     animate();
     syncScrolled();
 
     const backToPrev = document.getElementById("back-to-prev");
     backToPrev?.addEventListener("click", () => window.history.back());
+
+    // The button is a fresh element after every ClientRouter swap, so this
+    // binds the new one rather than duplicating a listener.
+    const toggle = document.getElementById("theme-toggle");
+    toggle?.addEventListener("click", () => {
+      const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+      try {
+        localStorage.setItem("theme", next);
+      } catch {}
+      applyTheme(next);
+    });
   }
 
   function animate() {
@@ -97,12 +133,12 @@ const { title, description, image = "/og.png" } = Astro.props;
     });
   }
 
-  // Drives the condensed sticky header. Attached once, outside init(), so
-  // ClientRouter navigations don't stack duplicate listeners.
   function syncScrolled() {
     document.documentElement.classList.toggle("scrolled", window.scrollY > 16);
   }
 
+  // Listeners below are attached once, outside init(), so ClientRouter
+  // navigations don't stack duplicates.
   let scrollTicking = false;
   window.addEventListener("scroll", () => {
     if (scrollTicking) return;
@@ -113,7 +149,16 @@ const { title, description, image = "/og.png" } = Astro.props;
     });
   }, { passive: true });
 
+  // Follow the OS only while the visitor hasn't made an explicit choice.
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", (e) => {
+      if (!storedTheme()) applyTheme(e.matches ? "dark" : "light");
+    });
+
   document.addEventListener("DOMContentLoaded", () => init());
-  document.addEventListener("astro:after-swap", () => init());
-  syncScrolled();
+  document.addEventListener("astro:after-swap", () => {
+    applyTheme(storedTheme() ?? systemTheme());
+    init();
+  });
 </script>
