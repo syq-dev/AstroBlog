@@ -30,10 +30,6 @@ const years = Object.keys(posts).sort((a, b) => parseInt(b) - parseInt(a));
     <div class="space-y-10">
       <div class="animate space-y-2">
         <h1 class="text-2xl font-semibold text-ink">Writing</h1>
-        <p class="text-sm text-ink-muted">
-          Also: <a href="/musings" class="underline underline-offset-2 decoration-ink/20 hover:text-accent-strong">musings</a>
-          and <a href="/tech" class="underline underline-offset-2 decoration-ink/20 hover:text-accent-strong">tech</a>.
-        </p>
       </div>
       <div class="space-y-4">
         {years.map(year => (
