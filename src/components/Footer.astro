@@ -2,12 +2,14 @@
 import Container from "@components/Container.astro";
 import Link from "@components/Link.astro";
 import { SITE } from "@consts";
+
+const year = new Date().getFullYear();
 ---
 
 <footer>
   <Container>
     <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-ink-muted">
-      <div>&copy; 2026 {SITE.NAME}</div>
+      <div>&copy; {year} {SITE.NAME}</div>
       <div class="flex gap-5">
         <Link href={`mailto:${SITE.EMAIL}`} underline={false}>email</Link>
         <Link href="https://resume.heyitsmeseej.com" external underline={false}>resume</Link>

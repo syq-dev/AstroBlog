@@ -18,6 +18,15 @@ body {
   @apply bg-paper text-ink;
 }
 
+.skip-link {
+  @apply sr-only;
+}
+
+.skip-link:focus {
+  @apply not-sr-only fixed top-2 left-2 z-50 rounded px-3 py-2;
+  @apply bg-ink text-paper text-sm no-underline;
+}
+
 header {
   @apply sticky top-0 z-40;
   background-color: theme(colors.paper);
