@@ -2,7 +2,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
-import ArrowCard from "@components/ArrowCard.astro";
+import PostRow from "@components/PostRow.astro";
 import { ART } from "@consts";
 
 const data = (await getCollection("art"))
@@ -26,21 +26,15 @@ const years = Object.keys(posts).sort((a, b) => parseInt(b) - parseInt(a));
 <PageLayout title={ART.TITLE} description={ART.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <div class="animate font-semibold text-brand-steel/85">
-        Art
-      </div>
+      <h1 class="animate text-2xl font-semibold text-ink">Art</h1>
       <div class="space-y-4">
         {years.length === 0 && (
-          <p class="animate text-black/50">Nothing here yet. Check back soon.</p>
+          <p class="animate text-ink-muted">Nothing here yet. Check back soon.</p>
         )}
         {years.map(year => (
           <section class="animate space-y-4">
-            <div class="font-semibold text-brand-steel/85">{year}</div>
-            <ul class="flex flex-col gap-4">
-              {posts[year].map((post) => (
-                <li><ArrowCard entry={post} /></li>
-              ))}
-            </ul>
+            <div class="text-sm font-semibold uppercase tracking-wide text-ink-muted">{year}</div>
+            <div class="flex flex-col">{posts[year].map((post) => <PostRow entry={post}/>)}</div>
           </section>
         ))}
       </div>

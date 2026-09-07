@@ -10,11 +10,11 @@ type Props = {
 const { href, external, underline = true, ...rest } = Astro.props;
 ---
 
-<a 
-  href={href} 
+<a
+  href={href}
   target={ external ? "_blank" : "_self" }
   rel={ external ? "noopener noreferrer" : undefined }
-  class={cn("inline-block decoration-brand-sky/40 hover:decoration-brand-coral/50 text-current hover:text-brand-coral transition-colors duration-300 ease-in-out", underline && "underline underline-offset-2")}
+  class={cn("inline-block text-current hover:text-accent transition-colors duration-200 ease-in-out", underline && "underline underline-offset-2 decoration-ink/20 hover:decoration-accent/40")}
   {...rest}>
   <slot/>
 </a>

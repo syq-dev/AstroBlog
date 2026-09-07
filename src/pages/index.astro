@@ -2,81 +2,56 @@
 import { getCollection } from "astro:content";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
-import ArrowCard from "@components/ArrowCard.astro";
+import PostRow from "@components/PostRow.astro";
 import Link from "@components/Link.astro";
 import { SITE, HOME } from "@consts";
 
 const blog = (await getCollection("blog"))
   .filter(post => !post.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0,SITE.NUM_POSTS_ON_HOMEPAGE);
+  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
 
 const projects = (await getCollection("projects"))
   .filter(project => !project.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0,SITE.NUM_PROJECTS_ON_HOMEPAGE);
-
-
+  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
 ---
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <Container>
-<h4 class="animate font-semibold text-brand-steel/85">
-      Stay A While and Listen
-    </h4>
-    <div class="space-y-16">
-      <section>
-        <article class="space-y-4">
-          <p class="animate">
-            Welcome to attempt eleven at keeping a blog alive. The previous ten were casualties of distraction
-            and half-finished side projects. This is my central repo for everything I'm tinkering with,
-            building, or obsessing over. No single theme here, and that's entirely on purpose.
-          </p>
-          <p class="animate">
-            I'm a big believer in the ideas behind David Epstein's <em>Range</em> — that breadth of experience
-            is a feature, not a bug. Specialists go deep; generalists connect dots nobody else sees.
-            You'll find projects in various states of completion, things learned by wandering into fields
-            I had no business being in, and the occasional post proving this blog is still breathing ⬢
-          </p>
-        </article>
+    <div class="space-y-14">
+      <section class="animate space-y-4">
+        <h1 class="text-2xl font-semibold text-ink">I collect skills the way other people collect hobbies.</h1>
+        <p class="font-serif text-lg leading-relaxed text-ink/85">
+          Hardware engineer by education, systems engineer by training, AI enthusiast by interest.
+          This is where the photography, the watercolors, the half-built side projects, and the
+          occasional finished thought all land.
+        </p>
       </section>
 
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-brand-steel/85">
-            Latest posts
-          </h5>
-          <Link href="/blog">
-            See all posts
+      <section class="animate space-y-3">
+        <div class="flex items-baseline justify-between">
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">Writing</h2>
+          <Link href="/blog" underline={false}>
+            <span class="text-sm text-ink-muted hover:text-accent">all posts &rarr;</span>
           </Link>
         </div>
-        <ul class="flex flex-col gap-4">
-          {blog.map(post => (
-            <li>
-              <ArrowCard entry={post} />
-            </li>
-          ))}
-        </ul>
+        <div class="flex flex-col">
+          {blog.map(post => <PostRow entry={post} />)}
+        </div>
       </section>
 
-<section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-brand-steel/85">
-            Recent projects
-          </h5>
-          <Link href="/projects">
-            See all projects
+      <section class="animate space-y-3">
+        <div class="flex items-baseline justify-between">
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">Projects</h2>
+          <Link href="/projects" underline={false}>
+            <span class="text-sm text-ink-muted hover:text-accent">all projects &rarr;</span>
           </Link>
         </div>
-        <ul class="flex flex-col gap-4">
-          {projects.map(project => (
-            <li>
-              <ArrowCard entry={project} />
-            </li>
-          ))}
-        </ul>
+        <div class="flex flex-col">
+          {projects.map(project => <PostRow entry={project} />)}
+        </div>
       </section>
-
     </div>
   </Container>
 </PageLayout>

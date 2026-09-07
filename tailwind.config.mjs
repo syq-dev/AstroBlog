@@ -2,7 +2,6 @@ import defaultTheme from "tailwindcss/defaultTheme";
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: ["class"],
   content: [
     "./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}",
   ],
@@ -13,13 +12,14 @@ export default {
         serif: ["Lora", ...defaultTheme.fontFamily.serif],
       },
       colors: {
-        brand: {
-          navy:    "#293241",
-          steel:   "#3d5a80",
-          sky:     "#98c1d9",
-          mist:    "#e0fbfc",
-          coral:   "#ee6c4d",
+        paper: "#fcfbf9",
+        rule: "#e7e4df",
+        ink: {
+          DEFAULT: "#1b1b1b",
+          muted: "#6f6b66",
+          faint: "#a39e98",
         },
+        accent: "#ee6c4d",
       },
     },
   },

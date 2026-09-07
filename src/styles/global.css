@@ -7,10 +7,6 @@ html {
   color-scheme: light;
 }
 
-html.dark {
-  color-scheme: dark;
-}
-
 html,
 body {
   @apply size-full;
@@ -19,56 +15,49 @@ body {
 body {
   @apply font-sans antialiased;
   @apply flex flex-col;
-  @apply bg-white;
-  @apply text-black/75;
+  @apply bg-paper text-ink;
 }
 
 header {
-  @apply py-4;
-  @apply bg-white;
+  @apply py-6;
 }
 
 main {
   @apply flex-1;
-  padding-top: 2rem;
-  padding-bottom: 4rem;
+  padding-top: 3rem;
+  padding-bottom: 6rem;
 }
 
 footer {
-  @apply py-5 text-sm;
+  @apply py-8 text-sm;
 }
 
 article {
-  @apply max-w-full prose prose-img:mx-auto prose-img:my-auto;
-  @apply prose-headings:font-semibold prose-p:font-serif;
-  @apply prose-headings:text-brand-steel/85 prose-p:text-black/75;
+  @apply max-w-full prose prose-neutral;
+  @apply prose-img:mx-auto prose-img:my-auto prose-img:rounded;
+  @apply prose-headings:font-sans prose-headings:font-semibold prose-headings:text-ink;
+  @apply prose-p:font-serif prose-li:font-serif prose-blockquote:font-serif;
+  @apply prose-p:text-ink/85 prose-li:text-ink/85;
+  font-size: 1.125rem;
+  line-height: 1.7;
 }
 
 @layer utilities {
   article a {
     @apply font-sans text-current underline underline-offset-2;
-    @apply decoration-black/15;
-    @apply transition-colors duration-300 ease-in-out;
+    @apply decoration-ink/20;
+    @apply transition-colors duration-200 ease-in-out;
   }
   article a:hover {
-    @apply text-brand-coral;
-    @apply decoration-brand-coral/40;
+    @apply text-accent decoration-accent/40;
   }
 }
 
 .animate {
-  @apply opacity-0 translate-y-3;
-  @apply transition-all duration-700 ease-out;
+  @apply opacity-0 translate-y-2;
+  @apply transition-all duration-500 ease-out;
 }
 
 .animate.show {
   @apply opacity-100 translate-y-0;
-}
-
-html #back-to-top {
-  @apply opacity-0 pointer-events-none;
-}
-
-html.scrolled #back-to-top {
-  @apply opacity-100 pointer-events-auto;
 }
