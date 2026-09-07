@@ -4,11 +4,16 @@ import Link from "@components/Link.astro";
 import { SITE } from "@consts";
 ---
 
-<header>
+<header id="site-header">
   <Container>
     <div class="flex items-center justify-between gap-6">
       <Link href="/" underline={false} aria-label={SITE.NAME}>
-        <img src="/logomain.png" alt={SITE.NAME} class="h-7 w-auto" />
+        <span class="flex items-center gap-3">
+          <svg viewBox="0 0 100 100" class="site-hex" aria-hidden="true">
+            <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="currentColor"/>
+          </svg>
+          <img src="/logomain.png" alt={SITE.NAME} class="site-wordmark" />
+        </span>
       </Link>
       <nav class="flex gap-5 items-center text-sm">
         <Link href="/blog" underline={false}>writing</Link>

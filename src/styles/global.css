@@ -19,13 +19,61 @@ body {
 }
 
 header {
-  @apply py-6;
+  @apply sticky top-0 z-40;
+  background-color: theme(colors.paper);
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s ease;
+}
+
+/* Condense once the page has scrolled: less padding, a hairline to separate
+   the bar from the content sliding under it, and the mark scaled down. */
+html.scrolled header {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  box-shadow: 0 1px 0 theme(colors.rule);
+}
+
+.site-hex {
+  @apply h-6 w-6 shrink-0 text-ink;
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.scrolled .site-hex {
+  transform: scale(0.8);
+}
+
+/* Below sm the wordmark (~160px) + hex + nav overflows a 320px viewport,
+   so the hex carries the identity on its own there. */
+.site-wordmark {
+  @apply hidden sm:block h-7 w-auto;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: left center;
+}
+
+html.scrolled .site-wordmark {
+  transform: scale(0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header,
+  .site-hex,
+  .site-wordmark {
+    transition: none;
+  }
 }
 
 main {
   @apply flex-1;
   padding-top: 3rem;
   padding-bottom: 6rem;
+}
+
+/* keep headings clear of the sticky bar when linked to directly */
+article :is(h1, h2, h3, h4) {
+  scroll-margin-top: 5rem;
 }
 
 footer {

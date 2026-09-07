@@ -78,6 +78,7 @@ const { title, description, image = "/logomain.png" } = Astro.props;
 <script is:inline>
   function init() {
     animate();
+    syncScrolled();
 
     const backToPrev = document.getElementById("back-to-prev");
     backToPrev?.addEventListener("click", () => window.history.back());
@@ -93,6 +94,23 @@ const { title, description, image = "/logomain.png" } = Astro.props;
     });
   }
 
+  // Drives the condensed sticky header. Attached once, outside init(), so
+  // ClientRouter navigations don't stack duplicate listeners.
+  function syncScrolled() {
+    document.documentElement.classList.toggle("scrolled", window.scrollY > 16);
+  }
+
+  let scrollTicking = false;
+  window.addEventListener("scroll", () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      syncScrolled();
+      scrollTicking = false;
+    });
+  }, { passive: true });
+
   document.addEventListener("DOMContentLoaded", () => init());
   document.addEventListener("astro:after-swap", () => init());
+  syncScrolled();
 </script>
