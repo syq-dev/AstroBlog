@@ -2,47 +2,6 @@
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import Link from "@components/Link.astro";
-
-// Same pointy-top hexagon as the site mark, shifted so its bounding box starts
-// at the origin: 86 wide, 90 tall. Rows overlap by a quarter so the cells tile.
-const W = 86;
-const H = 90;
-const ROW_STEP = H * 0.75;
-const COLS = 22;
-const ROWS = 5;
-
-const viewW = COLS * W + W / 2;
-const viewH = (ROWS - 1) * ROW_STEP + H;
-
-// Shrink each cell about its centre to leave a hairline between neighbours.
-const points = (s: number) =>
-  [
-    [43, 0],
-    [86, 22.5],
-    [86, 67.5],
-    [43, 90],
-    [0, 67.5],
-    [0, 22.5],
-  ]
-    .map(([x, y]) => `${43 + (x - 43) * s},${45 + (y - 45) * s}`)
-    .join(" ");
-
-// The gap goes in the middle row, in whichever column lands nearest the centre,
-// so it stays put no matter how wide the band is drawn.
-const gapRow = Math.floor(ROWS / 2);
-const gapRowOffset = gapRow % 2 ? W / 2 : 0;
-const gapCol = Math.round((viewW / 2 - gapRowOffset - W / 2) / W);
-
-const cells = [];
-for (let row = 0; row < ROWS; row++) {
-  for (let col = 0; col < COLS; col++) {
-    cells.push({
-      x: col * W + (row % 2 ? W / 2 : 0),
-      y: row * ROW_STEP,
-      missing: row === gapRow && col === gapCol,
-    });
-  }
-}
 ---
 
 <PageLayout title="404" description="There's nothing at this address.">
@@ -58,22 +17,4 @@ for (let row = 0; row < ROWS; row++) {
       </div>
     </div>
   </Container>
-
-  <div class="hex-band animate">
-    <svg
-      class="hex-grid"
-      viewBox={`0 0 ${viewW} ${viewH}`}
-      preserveAspectRatio="xMidYMid slice"
-      role="img"
-      aria-label="A honeycomb of hexagons with one cell missing"
-    >
-      {cells.map(cell => (
-        <polygon
-          points={points(cell.missing ? 0.9 : 0.92)}
-          transform={`translate(${cell.x} ${cell.y})`}
-          class={cell.missing ? "hex-gap" : "hex-cell"}
-        />
-      ))}
-    </svg>
-  </div>
 </PageLayout>
