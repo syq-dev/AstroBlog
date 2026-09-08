@@ -213,15 +213,24 @@ html.dark .hero img {
   @apply ring-1 ring-inset ring-rule;
 }
 
-/* 404: the mark tiled, with one cell left open. The gap is the whole joke, so
-   the accent outline is the only thing on the page drawing the eye. */
+/* 404: the mark tiled across the full width, with one cell left open. The gap
+   is the whole joke, so the accent outline is the only thing on the page
+   drawing the eye.
+
+   The band sits outside Container, so it spans main without needing 100vw
+   (which would overflow against the always-on scrollbar). preserveAspectRatio
+   slice makes the SVG cover the band and crop at the sides instead of scaling
+   down, so cells keep a usable size on narrow screens rather than turning into
+   a strip of specks. */
+.hex-band {
+  @apply mt-12 w-full overflow-hidden;
+  height: clamp(140px, 22vw, 260px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+}
+
 .hex-grid {
-  @apply w-full max-w-lg;
-  /* Offset rows overhang on the right, which draws the eye to the boundary
-     rather than the gap. Fading the edge reads as a surface that continues
-     past the frame; the gap sits at ~41% so it stays fully opaque. */
-  -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 62%, transparent 100%);
+  @apply size-full;
 }
 
 .hex-cell {
@@ -230,6 +239,6 @@ html.dark .hero img {
 
 .hex-gap {
   fill: none;
-  stroke: rgb(var(--c-accent) / 0.55);
+  stroke: rgb(var(--c-accent) / 0.6);
   stroke-width: 3;
 }

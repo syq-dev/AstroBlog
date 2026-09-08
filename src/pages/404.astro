@@ -8,9 +8,11 @@ import Link from "@components/Link.astro";
 const W = 86;
 const H = 90;
 const ROW_STEP = H * 0.75;
-const COLS = 8;
+const COLS = 22;
 const ROWS = 5;
-const GAP = { col: 3, row: 2 };
+
+const viewW = COLS * W + W / 2;
+const viewH = (ROWS - 1) * ROW_STEP + H;
 
 // Shrink each cell about its centre to leave a hairline between neighbours.
 const points = (s: number) =>
@@ -25,49 +27,53 @@ const points = (s: number) =>
     .map(([x, y]) => `${43 + (x - 43) * s},${45 + (y - 45) * s}`)
     .join(" ");
 
+// The gap goes in the middle row, in whichever column lands nearest the centre,
+// so it stays put no matter how wide the band is drawn.
+const gapRow = Math.floor(ROWS / 2);
+const gapRowOffset = gapRow % 2 ? W / 2 : 0;
+const gapCol = Math.round((viewW / 2 - gapRowOffset - W / 2) / W);
+
 const cells = [];
 for (let row = 0; row < ROWS; row++) {
   for (let col = 0; col < COLS; col++) {
     cells.push({
       x: col * W + (row % 2 ? W / 2 : 0),
       y: row * ROW_STEP,
-      missing: row === GAP.row && col === GAP.col,
+      missing: row === gapRow && col === gapCol,
     });
   }
 }
-
-const viewW = COLS * W + W / 2;
-const viewH = (ROWS - 1) * ROW_STEP + H;
 ---
 
 <PageLayout title="404" description="There's nothing at this address.">
   <Container>
-    <div class="space-y-8">
-      <div class="animate space-y-4">
-        <h1 class="text-2xl font-semibold text-ink">404</h1>
-        <div class="space-y-4 font-serif text-lg leading-relaxed text-ink/85">
-          <p>Nothing at this address. It either moved or was never here.</p>
-          <p>
-            Try <Link href="/">the homepage</Link>, the <Link href="/blog">writing</Link>,
-            or the <Link href="/projects">projects</Link>.
-          </p>
-        </div>
+    <div class="animate space-y-4">
+      <h1 class="text-2xl font-semibold text-ink">404</h1>
+      <div class="space-y-4 font-serif text-lg leading-relaxed text-ink/85">
+        <p>Nothing at this address. It either moved or was never here.</p>
+        <p>
+          Try <Link href="/">the homepage</Link>, the <Link href="/blog">writing</Link>,
+          or the <Link href="/projects">projects</Link>.
+        </p>
       </div>
-
-      <svg
-        class="animate hex-grid"
-        viewBox={`0 0 ${viewW} ${viewH}`}
-        role="img"
-        aria-label="A honeycomb of hexagons with one cell missing"
-      >
-        {cells.map(cell => (
-          <polygon
-            points={points(cell.missing ? 0.9 : 0.92)}
-            transform={`translate(${cell.x} ${cell.y})`}
-            class={cell.missing ? "hex-gap" : "hex-cell"}
-          />
-        ))}
-      </svg>
     </div>
   </Container>
+
+  <div class="hex-band animate">
+    <svg
+      class="hex-grid"
+      viewBox={`0 0 ${viewW} ${viewH}`}
+      preserveAspectRatio="xMidYMid slice"
+      role="img"
+      aria-label="A honeycomb of hexagons with one cell missing"
+    >
+      {cells.map(cell => (
+        <polygon
+          points={points(cell.missing ? 0.9 : 0.92)}
+          transform={`translate(${cell.x} ${cell.y})`}
+          class={cell.missing ? "hex-gap" : "hex-cell"}
+        />
+      ))}
+    </svg>
+  </div>
 </PageLayout>
