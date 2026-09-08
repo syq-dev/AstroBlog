@@ -1,0 +1,23 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+---
+
+<PageLayout title="Not found" description="That page doesn't exist.">
+  <Container>
+    <div class="space-y-6">
+      <h1 class="animate text-2xl font-semibold text-ink">Not found</h1>
+      <div class="animate space-y-4 font-serif text-lg leading-relaxed text-ink/85">
+        <p>
+          There's nothing at this address. It may have moved, or it may never have
+          existed in the first place.
+        </p>
+        <p>
+          Try <Link href="/">the homepage</Link>, the <Link href="/blog">writing</Link>,
+          or the <Link href="/projects">projects</Link>.
+        </p>
+      </div>
+    </div>
+  </Container>
+</PageLayout>
