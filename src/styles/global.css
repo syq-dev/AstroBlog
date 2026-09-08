@@ -198,3 +198,17 @@ html.dark .theme-toggle .icon-light { @apply block; }
     shape-margin: 0.9rem;
   }
 }
+
+.hero {
+  @apply m-0;
+}
+
+.hero img {
+  @apply w-full rounded-lg;
+}
+
+/* The photo's own dark corners meet the dark ground with no edge, so give it a
+   hairline there. On paper the image defines its own edge already. */
+html.dark .hero img {
+  @apply ring-1 ring-inset ring-rule;
+}

@@ -28,6 +28,24 @@ const projects = (await getCollection("projects"))
         </p>
       </section>
 
+      <figure class="animate hero">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/hero-768.webp 768w, /hero-1536.webp 1536w"
+            sizes="(max-width: 768px) 100vw, 768px"
+          />
+          <img
+            src="/hero-1536.jpg"
+            alt="The Milky Way over a snow-streaked mountain ridge at night"
+            width="1536"
+            height="864"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </figure>
+
       <section class="animate space-y-3">
         <div class="flex items-baseline justify-between">
           <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">Writing</h2>
