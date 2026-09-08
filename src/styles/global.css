@@ -182,3 +182,19 @@ article {
 .theme-toggle .icon-light { @apply hidden; }
 html.dark .theme-toggle .icon-dark { @apply hidden; }
 html.dark .theme-toggle .icon-light { @apply block; }
+
+.headshot {
+  @apply size-28 rounded-full object-cover mb-5;
+}
+
+/* Below sm a 112px float would leave ~150px of text on a 320px screen, so the
+   wrap only kicks in once there's room for it. content-box keeps the circle
+   independent of the float margins; shape-margin is the gap the text keeps. */
+@media (min-width: 640px) {
+  .headshot {
+    float: right;
+    margin: 0.3rem 0 0.5rem 1.25rem;
+    shape-outside: circle(50%) content-box;
+    shape-margin: 0.9rem;
+  }
+}
