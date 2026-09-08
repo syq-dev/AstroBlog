@@ -212,3 +212,24 @@ html.dark .theme-toggle .icon-light { @apply block; }
 html.dark .hero img {
   @apply ring-1 ring-inset ring-rule;
 }
+
+/* 404: the mark tiled, with one cell left open. The gap is the whole joke, so
+   the accent outline is the only thing on the page drawing the eye. */
+.hex-grid {
+  @apply w-full max-w-lg;
+  /* Offset rows overhang on the right, which draws the eye to the boundary
+     rather than the gap. Fading the edge reads as a surface that continues
+     past the frame; the gap sits at ~41% so it stays fully opaque. */
+  -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 62%, transparent 100%);
+}
+
+.hex-cell {
+  fill: rgb(var(--c-ink) / 0.08);
+}
+
+.hex-gap {
+  fill: none;
+  stroke: rgb(var(--c-accent) / 0.55);
+  stroke-width: 3;
+}

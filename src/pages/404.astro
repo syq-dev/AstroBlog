@@ -2,22 +2,72 @@
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import Link from "@components/Link.astro";
+
+// Same pointy-top hexagon as the site mark, shifted so its bounding box starts
+// at the origin: 86 wide, 90 tall. Rows overlap by a quarter so the cells tile.
+const W = 86;
+const H = 90;
+const ROW_STEP = H * 0.75;
+const COLS = 8;
+const ROWS = 5;
+const GAP = { col: 3, row: 2 };
+
+// Shrink each cell about its centre to leave a hairline between neighbours.
+const points = (s: number) =>
+  [
+    [43, 0],
+    [86, 22.5],
+    [86, 67.5],
+    [43, 90],
+    [0, 67.5],
+    [0, 22.5],
+  ]
+    .map(([x, y]) => `${43 + (x - 43) * s},${45 + (y - 45) * s}`)
+    .join(" ");
+
+const cells = [];
+for (let row = 0; row < ROWS; row++) {
+  for (let col = 0; col < COLS; col++) {
+    cells.push({
+      x: col * W + (row % 2 ? W / 2 : 0),
+      y: row * ROW_STEP,
+      missing: row === GAP.row && col === GAP.col,
+    });
+  }
+}
+
+const viewW = COLS * W + W / 2;
+const viewH = (ROWS - 1) * ROW_STEP + H;
 ---
 
-<PageLayout title="Not found" description="That page doesn't exist.">
+<PageLayout title="404" description="There's nothing at this address.">
   <Container>
-    <div class="space-y-6">
-      <h1 class="animate text-2xl font-semibold text-ink">Not found</h1>
-      <div class="animate space-y-4 font-serif text-lg leading-relaxed text-ink/85">
-        <p>
-          There's nothing at this address. It may have moved, or it may never have
-          existed in the first place.
-        </p>
-        <p>
-          Try <Link href="/">the homepage</Link>, the <Link href="/blog">writing</Link>,
-          or the <Link href="/projects">projects</Link>.
-        </p>
+    <div class="space-y-8">
+      <div class="animate space-y-4">
+        <h1 class="text-2xl font-semibold text-ink">404</h1>
+        <div class="space-y-4 font-serif text-lg leading-relaxed text-ink/85">
+          <p>Nothing at this address. It either moved or was never here.</p>
+          <p>
+            Try <Link href="/">the homepage</Link>, the <Link href="/blog">writing</Link>,
+            or the <Link href="/projects">projects</Link>.
+          </p>
+        </div>
       </div>
+
+      <svg
+        class="animate hex-grid"
+        viewBox={`0 0 ${viewW} ${viewH}`}
+        role="img"
+        aria-label="A honeycomb of hexagons with one cell missing"
+      >
+        {cells.map(cell => (
+          <polygon
+            points={points(cell.missing ? 0.9 : 0.92)}
+            transform={`translate(${cell.x} ${cell.y})`}
+            class={cell.missing ? "hex-gap" : "hex-cell"}
+          />
+        ))}
+      </svg>
     </div>
   </Container>
 </PageLayout>
