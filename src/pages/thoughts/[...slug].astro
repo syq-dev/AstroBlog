@@ -25,8 +25,8 @@ const { Content } = await post.render();
 <PageLayout title={post.data.title} description={post.data.description}>
   <Container>
     <div class="animate">
-      <BackToPrev href="/blog">
-        Back to blog
+      <BackToPrev href="/thoughts">
+        Back to thoughts
       </BackToPrev>
     </div>
     <div class="space-y-1 my-10">
@@ -39,7 +39,7 @@ const { Content } = await post.render();
           {readingTime(post.body)}
         </div>
       </div>
-      <h1 class="animate text-2xl font-semibold text-ink">{post.data.title}</h1>
+      <h1 class="animate text-3xl text-ink">{post.data.title}</h1>
     </div>
     <article class="animate">
       <Content />

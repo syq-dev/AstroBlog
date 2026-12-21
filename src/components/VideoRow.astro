@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "@components/FormattedDate.astro";
+
+type Props = { entry: CollectionEntry<"videos"> };
+const { entry } = Astro.props;
+---
+
+<a href={`/videos/${entry.slug}`} class="video-row group flex items-center gap-4 py-3 border-b border-rule last:border-0">
+  <img
+    src={`/videos/${entry.data.thumb}.jpg`}
+    alt=""
+    width="1280"
+    height="720"
+    loading="lazy"
+    class="w-28 sm:w-36 shrink-0 rounded aspect-video object-cover"
+  />
+  <span class="min-w-0">
+    <span class="block text-sm text-ink-muted">Ep {entry.data.episode}</span>
+    <span class="block group-hover:text-accent-strong group-focus-visible:text-accent-strong transition-colors duration-150 ease-out">{entry.data.title}</span>
+    <span class="block text-sm text-ink-muted tabular-nums">
+      {entry.data.duration} &middot; <FormattedDate date={entry.data.date} />
+    </span>
+  </span>
+</a>

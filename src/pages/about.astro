@@ -8,16 +8,13 @@ import { SITE, SOCIALS } from "@consts";
 <PageLayout title="About" description="I'm Seej, an engineer with a hardware background. This is where I share the things I make and the ideas that keep me curious.">
   <Container>
     <div class="space-y-10">
-      <h1 class="animate text-2xl font-semibold text-ink">About</h1>
+      <h1 class="animate text-3xl text-ink">About</h1>
 
       <div class="animate flow-root">
-        <img
-          src="/headshot.jpg"
-          alt="Seej"
-          width="112"
-          height="112"
-          class="headshot"
-        />
+        <picture>
+          <source type="image/webp" srcset="/avatar.webp" />
+          <img src="/avatar.png" alt="Seej" width="112" height="112" class="avatar" />
+        </picture>
         <div class="space-y-4 font-serif text-lg leading-relaxed text-ink/85">
           <p>
             I'm Seej, an engineer with a hardware background. I like figuring out how things
@@ -26,12 +23,35 @@ import { SITE, SOCIALS } from "@consts";
             tend to get into each other's business.
           </p>
           <p>
-            Currently pondering how to start a YouTube channel.
+            I also make <Link href="https://www.youtube.com/@itsmeseej" external>YouTube videos</Link>
+            where I fall down science rabbit holes and try things out to see what happens. The
+            first one asks why pineapple, kiwi and papaya are quietly trying to digest you, so I
+            fed them steak. I have no idea what I'm doing.
           </p>
           <p>
             I'm married to Jana. Our mini-Aussie, Momo, has strong opinions about everything.
             I like space things more than I can justify.
           </p>
+          <figure class="hero !my-6">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="/hero-768.webp 768w, /hero-1536.webp 1536w"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+              <img
+                src="/hero-1536.jpg"
+                alt="The Milky Way over a snow-streaked mountain ridge at night"
+                width="1536"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption class="mt-2 font-sans text-sm text-ink-muted">
+              The Milky Way over a ridge, from a backpacking trip.
+            </figcaption>
+          </figure>
           <p>
             This is where I share the things I make and the ideas that keep me curious.
           </p>

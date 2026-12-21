@@ -1,0 +1,51 @@
+---
+// Thumbnail now, YouTube iframe (youtube-nocookie) only after a click.
+type Props = {
+  id: string;
+  title: string;
+  thumb: string; // file stem in /public/videos
+  eager?: boolean;
+  duration?: string;
+};
+
+const { id, title, thumb, eager = false, duration } = Astro.props;
+---
+
+<video-facade data-id={id} data-title={title}>
+  <button type="button" class="facade-btn group" aria-label={`Play video: ${title}`}>
+    <picture>
+      <source type="image/webp" srcset={`/videos/${thumb}.webp`} />
+      <img
+        src={`/videos/${thumb}.jpg`}
+        alt={`Thumbnail for "${title}"`}
+        width="1280"
+        height="720"
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        class="facade-img"
+      />
+    </picture>
+    <span class="facade-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 2.5v19l16-9.5z" fill="currentColor" /></svg>
+      {duration && <span class="facade-dur">{duration}</span>}
+    </span>
+  </button>
+</video-facade>
+
+<script>
+  class VideoFacade extends HTMLElement {
+    connectedCallback() {
+      this.querySelector("button")?.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${this.dataset.id}?autoplay=1&rel=0`;
+        iframe.title = this.dataset.title ?? "YouTube video";
+        iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+        iframe.allowFullscreen = true;
+        iframe.className = "facade-iframe";
+        this.replaceChildren(iframe);
+        iframe.focus();
+      });
+    }
+  }
+  if (!customElements.get("video-facade")) customElements.define("video-facade", VideoFacade);
+</script>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import VideoRow from "@components/VideoRow.astro";
+import ComingSoon from "@components/ComingSoon.astro";
+import { VIDEOS } from "@consts";
+
+const videos = (await getCollection("videos"))
+  .filter(v => !v.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<PageLayout title={VIDEOS.TITLE} description={VIDEOS.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10">
+      <div class="animate space-y-2">
+        <h1 class="text-3xl text-ink">Videos</h1>
+        <p class="font-serif text-lg text-ink/85">{VIDEOS.DESCRIPTION}</p>
+      </div>
+      <div class="animate">
+        {videos.length === 0 ? <ComingSoon /> : videos.map(v => <VideoRow entry={v} />)}
+      </div>
+    </div>
+  </Container>
+</PageLayout>

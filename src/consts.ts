@@ -9,11 +9,16 @@ export const SITE: Site = {
 
 export const HOME: Metadata = {
   TITLE: "Home",
-  DESCRIPTION: "Where I share the things I make and the ideas that keep me curious.",
+  DESCRIPTION: "Seej falls down science rabbit holes on YouTube and builds things to see what happens.",
+};
+
+export const VIDEOS: Metadata = {
+  TITLE: "Videos",
+  DESCRIPTION: "Science rabbit holes, and what happens when I try them out. I have no idea what I'm doing.",
 };
 
 export const BLOG: Metadata = {
-  TITLE: "Writing",
+  TITLE: "Thoughts",
   DESCRIPTION: "Posts about work, tools, and whatever I've been thinking about.",
 };
 
@@ -24,7 +29,7 @@ export const PROJECTS: Metadata = {
 
 export const SOCIALS: Socials = [
   {
-    NAME: "resume",
-    HREF: "https://resume.heyitsmeseej.com",
+    NAME: "youtube",
+    HREF: "https://www.youtube.com/@itsmeseej",
   }
 ];

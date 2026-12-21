@@ -14,7 +14,7 @@ const projects = (await getCollection("projects"))
 <PageLayout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <h1 class="animate text-2xl font-semibold text-ink">Projects</h1>
+      <h1 class="animate text-3xl text-ink">Projects</h1>
       {projects.length === 0 ? (
         <div class="animate"><ComingSoon what="Projects" /></div>
       ) : (

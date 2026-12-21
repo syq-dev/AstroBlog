@@ -40,7 +40,7 @@ const { Content } = await project.render();
           {readingTime(project.body)}
         </div>
       </div>
-      <h1 class="animate text-2xl font-semibold text-ink">{project.data.title}</h1>
+      <h1 class="animate text-3xl text-ink">{project.data.title}</h1>
       {(project.data.demoURL || project.data.repoURL) && (
         <nav class="animate flex gap-1">
           {project.data.demoURL && (

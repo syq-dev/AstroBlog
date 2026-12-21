@@ -13,7 +13,10 @@ export async function GET(context: Context) {
   const projects = (await getCollection("projects"))
     .filter(project => !project.data.draft);
 
-  const items = [...blog, ...projects]
+  const videos = (await getCollection("videos"))
+    .filter(video => !video.data.draft);
+
+  const items = [...blog, ...projects, ...videos]
     .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
 
   return rss({
@@ -24,7 +27,7 @@ export async function GET(context: Context) {
       title: item.data.title,
       description: item.data.description,
       pubDate: item.data.date,
-      link: `/${item.collection}/${item.slug}/`,
+      link: `/${item.collection === "blog" ? "thoughts" : item.collection}/${item.slug}/`,
     })),
   });
 }

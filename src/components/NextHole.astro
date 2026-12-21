@@ -1,0 +1,9 @@
+---
+type Props = { href: string };
+const { href } = Astro.props;
+---
+
+<p class="border-l-2 border-accent pl-4 font-serif text-ink/85">
+  What should I look into next?
+  <a href={href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 decoration-ink/20 hover:text-accent-strong hover:decoration-accent/40 transition-colors duration-150 ease-out">Tell me on YouTube <span aria-hidden="true">&nearr;</span></a>
+</p>

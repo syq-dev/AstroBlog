@@ -4,8 +4,14 @@ import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import PostRow from "@components/PostRow.astro";
 import Link from "@components/Link.astro";
-import ComingSoon from "@components/ComingSoon.astro";
+import VideoFacade from "@components/VideoFacade.astro";
+import VideoRow from "@components/VideoRow.astro";
 import { SITE, HOME } from "@consts";
+
+const videos = (await getCollection("videos"))
+  .filter(v => !v.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const latest = videos[0];
 
 const blog = (await getCollection("blog"))
   .filter(post => !post.data.draft)
@@ -20,68 +26,73 @@ const projects = (await getCollection("projects"))
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <Container>
-    <div class="space-y-14">
+    <div class="space-y-10 sm:space-y-14">
       <section class="animate space-y-4">
-        <h1 class="text-2xl font-semibold text-ink">Electronics, spaceship games, watercolors, and the occasional finished thought.</h1>
-        <p class="font-serif text-lg leading-relaxed text-ink/85">
-          Some of it works, and all of it ends up here. I'm a serious space nerd too.
-          Anyways, here's a picture of the Milky Way I took on a backpacking trip.
+        <h1 class="text-2xl sm:text-3xl leading-tight text-ink">Hey, I'm Seej. I have no idea what I'm doing.</h1>
+        <p class="font-serif text-base sm:text-lg leading-relaxed text-ink/85">
+          I'm a hardware engineer who falls down science <span class="marker">rabbit holes</span> and films what happens <Link href="https://www.youtube.com/@itsmeseej" external>on YouTube</Link>. I also build electronics and spaceship games, paint watercolors, and like space more than I can justify.
         </p>
       </section>
 
-      <figure class="animate hero">
-        <picture>
-          <source
-            type="image/webp"
-            srcset="/hero-768.webp 768w, /hero-1536.webp 1536w"
-            sizes="(max-width: 768px) 100vw, 768px"
-          />
-          <img
-            src="/hero-1536.jpg"
-            alt="The Milky Way over a snow-streaked mountain ridge at night"
-            width="1536"
-            height="864"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </picture>
-      </figure>
-
       <section class="animate space-y-3">
-        <div class="flex items-baseline justify-between">
-          <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">Writing</h2>
-          {blog.length > 0 && (
-            <Link href="/blog" underline={false}>
-              <span class="text-sm text-ink-muted hover:text-accent-strong">all posts &rarr;</span>
-            </Link>
-          )}
-        </div>
-        {blog.length === 0 ? (
-          <ComingSoon what="Writing" />
-        ) : (
-          <div class="flex flex-col">
-            {blog.map(post => <PostRow entry={post} />)}
+        <h2 class="text-sm font-medium text-ink-muted">Latest video</h2>
+        {latest && (
+          <div class="space-y-3">
+            <VideoFacade id={latest.data.youtubeId} title={latest.data.title} thumb={latest.data.thumb} duration={latest.data.duration} eager />
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <a href={`/videos/${latest.slug}`} class="group block">
+                  <span class="block font-display text-xl font-semibold leading-snug text-ink group-hover:text-accent-strong transition-colors duration-200 ease-in-out">{latest.data.title}</span>
+                </a>
+                <span class="text-sm text-ink-muted tabular-nums">Episode {latest.data.episode}</span>
+              </div>
+              <a href="https://www.youtube.com/@itsmeseej?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-gold shrink-0">Subscribe</a>
+            </div>
           </div>
         )}
       </section>
 
+      {videos.length >= 2 && (
       <section class="animate space-y-3">
         <div class="flex items-baseline justify-between">
-          <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">Projects</h2>
+          <h2 class="text-sm font-medium text-ink-muted">Videos</h2>
+          <Link href="/videos" underline={false}>
+            <span class="text-sm text-ink-muted hover:text-accent-strong">all videos &rarr;</span>
+          </Link>
+        </div>
+        <div class="flex flex-col">
+          {videos.map(v => <VideoRow entry={v} />)}
+        </div>
+      </section>
+      )}
+
+      {blog.length > 0 && <section class="animate space-y-3">
+        <div class="flex items-baseline justify-between">
+          <h2 class="text-sm font-medium text-ink-muted">Thoughts</h2>
+          {blog.length > 0 && (
+            <Link href="/thoughts" underline={false}>
+              <span class="text-sm text-ink-muted hover:text-accent-strong">all posts &rarr;</span>
+            </Link>
+          )}
+        </div>
+          <div class="flex flex-col">
+            {blog.map(post => <PostRow entry={post} />)}
+          </div>
+      </section>}
+
+      {projects.length > 0 && <section class="animate space-y-3">
+        <div class="flex items-baseline justify-between">
+          <h2 class="text-sm font-medium text-ink-muted">Projects</h2>
           {projects.length > 0 && (
             <Link href="/projects" underline={false}>
               <span class="text-sm text-ink-muted hover:text-accent-strong">all projects &rarr;</span>
             </Link>
           )}
         </div>
-        {projects.length === 0 ? (
-          <ComingSoon what="Projects" />
-        ) : (
           <div class="flex flex-col">
             {projects.map(project => <PostRow entry={project} />)}
           </div>
-        )}
-      </section>
+      </section>}
     </div>
   </Container>
 </PageLayout>

@@ -9,6 +9,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        display: ["Outfit", ...defaultTheme.fontFamily.sans],
         sans: ["Inter", ...defaultTheme.fontFamily.sans],
         serif: ["Lora", ...defaultTheme.fontFamily.serif],
       },
@@ -22,6 +23,7 @@ export default {
           muted: "rgb(var(--c-ink-muted) / <alpha-value>)",
           faint: "rgb(var(--c-ink-faint) / <alpha-value>)",
         },
+        "gold-soft": "rgb(var(--c-gold-soft) / <alpha-value>)",
         accent: {
           DEFAULT: "rgb(var(--c-accent) / <alpha-value>)",
           strong: "rgb(var(--c-accent-strong) / <alpha-value>)",

@@ -8,22 +8,41 @@
   --c-ink: 27 27 27;
   --c-ink-muted: 111 107 102;
   --c-ink-faint: 163 158 152;
-  --c-accent: 238 108 77;
-  --c-accent-strong: 205 55 20;
+  /* Muted gold. Text/links: #7A5C00, 6.05:1 on paper. Soft fill (badge, button)
+     #E9D9A6 holds #1A1A1A text at 12.4:1. Accent #A98228 (hexagon, play button,
+     marker) is 3.44:1 on paper, for non-text indicators only. */
+  --c-gold-soft: 233 217 166;
+  --c-accent: 169 130 40;
+  --c-accent-strong: 122 92 0;
   color-scheme: light;
 }
 
 /* Warm near-black rather than pure black, to match the warm off-white. The
-   accent lifts a little because #ee6c4d reads harsh on a dark ground. */
+   gold link colour lifts to #D4B368 to hold contrast on the dark ground. */
 html.dark {
   --c-paper: 20 20 19;
   --c-rule: 47 45 42;
   --c-ink: 232 230 227;
   --c-ink-muted: 154 149 142;
   --c-ink-faint: 112 107 101;
-  --c-accent: 242 133 106;
-  --c-accent-strong: 242 133 106;
+  /* #A98228 is 5.2:1 on this ground; link gold #D4B368 is 9.2:1. */
+  --c-accent: 169 130 40;
+  --c-accent-strong: 212 179 104;
   color-scheme: dark;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Outfit-SemiBold.woff2") format("woff2");
+}
+
+@layer base {
+  h1 {
+    @apply font-display font-semibold;
+  }
 }
 
 html {
@@ -67,41 +86,49 @@ html.scrolled header {
   box-shadow: 0 1px 0 rgb(var(--c-rule));
 }
 
-.site-hex {
-  @apply h-6 w-6 shrink-0 text-ink;
-  transform-origin: center;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.site-avatar {
+  @apply shrink-0;
+  color: rgb(var(--c-ink));
+  position: relative;
+  top: -2px; /* optical midline of the wordmark's main letters, not its descenders */
 }
 
-html.scrolled .site-hex {
-  transform: scale(0.8);
-}
-
-/* Below sm the wordmark (~160px) + hex + nav overflows a 320px viewport,
-   so the hex carries the identity on its own there.
-
-   logomain.png is a single-color mask (ink on transparency, no light pixels),
-   so painting it through mask-image lets it follow --c-ink in both themes
-   instead of staying black and vanishing on the dark ground. 5643x987 is a
-   5.717:1 aspect, hence the width. */
-.site-wordmark {
-  @apply hidden sm:block h-7;
-  width: 10.005rem;
+/* logomain.png (5643x987, 5.717:1) and logo-seej.png (just "Seej", 1506x790,
+   1.906:1) are single-color masks, so painting them through mask-image lets
+   them follow --c-ink in both themes. Below sm only the short "Seej" shows,
+   since the full wordmark (194px) + avatar + nav overflows 320px. */
+.site-wordmark,
+.site-wordmark-short {
   background-color: rgb(var(--c-ink));
-  -webkit-mask: url("/logomain.png") no-repeat left center / contain;
-  mask: url("/logomain.png") no-repeat left center / contain;
+  -webkit-mask: no-repeat left center / contain;
+  mask: no-repeat left center / contain;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   transform-origin: left center;
 }
+.site-wordmark {
+  @apply hidden sm:block;
+  height: 34px;
+  width: 194.4px;
+  -webkit-mask-image: url("/logomain.png");
+  mask-image: url("/logomain.png");
+}
+.site-wordmark-short {
+  @apply sm:hidden;
+  height: 30px;
+  width: 57.2px;
+  -webkit-mask-image: url("/logo-seej.png");
+  mask-image: url("/logo-seej.png");
+}
 
-html.scrolled .site-wordmark {
+html.scrolled .site-wordmark,
+html.scrolled .site-wordmark-short {
   transform: scale(0.8);
 }
 
 @media (prefers-reduced-motion: reduce) {
   header,
-  .site-hex,
-  .site-wordmark {
+  .site-wordmark,
+  .site-wordmark-short {
     transition: none;
   }
 }
@@ -160,7 +187,7 @@ article {
 
 .animate {
   @apply opacity-0 translate-y-2;
-  @apply transition-all duration-500 ease-out;
+  @apply transition-[opacity,transform] duration-500 ease-out;
 }
 
 .animate.show {
@@ -211,4 +238,139 @@ html.dark .theme-toggle .icon-light { @apply block; }
    hairline there. On paper the image defines its own edge already. */
 html.dark .hero img {
   @apply ring-1 ring-inset ring-rule;
+}
+
+/* Visible focus for everything keyboard-reachable that isn't a plain link. */
+:focus-visible {
+  outline: 2px solid rgb(var(--c-accent-strong));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Marker underline: a slightly uneven hand-drawn stroke under the baseline,
+   text colour untouched. Stretched to the word; non-scaling stroke keeps it ~3.5px. */
+.marker {
+  white-space: nowrap;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.2C14 3.4 24 5.6 38 4.3S62 3.2 76 4.8 92 4 99 3.6' fill='none' stroke='%23A98228' stroke-opacity='.65' stroke-width='3.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 100% / 100% 8px;
+  padding-bottom: 1px;
+}
+html.dark .marker {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.2C14 3.4 24 5.6 38 4.3S62 3.2 76 4.8 92 4 99 3.6' fill='none' stroke='%23C8A24A' stroke-opacity='.55' stroke-width='3.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.btn-gold {
+  @apply inline-flex items-center gap-2 rounded px-4 py-2 text-sm font-semibold;
+  background-color: rgb(var(--c-gold-soft));
+  color: #1a1a1a;
+}
+.btn-gold:hover {
+  opacity: 0.9;
+}
+html.dark .btn-gold {
+  background: rgb(200 162 74 / 0.18);
+  color: #E9D9A6;
+  border: 1px solid rgb(200 162 74 / 0.45);
+}
+
+/* Video facade */
+video-facade {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #000;
+}
+.facade-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+}
+.facade-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.facade-play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background-color: rgb(20 19 17 / 0.85);
+  color: #E9D9A6;
+}
+.facade-play svg {
+  width: 11px;
+  height: 11px;
+}
+.facade-dur {
+  font-size: 13px;
+  font-weight: 500;
+  color: #FCFBF9;
+  font-variant-numeric: tabular-nums;
+}
+.facade-btn:hover .facade-play,
+.facade-btn:focus-visible .facade-play {
+  background-color: rgb(20 19 17 / 0.95);
+}
+.facade-btn:active .facade-play {
+  transform: scale(0.97);
+}
+.facade-btn:focus-visible {
+  outline-offset: -4px;
+  outline-color: rgb(var(--c-accent));
+}
+.facade-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.avatar {
+  @apply size-28 rounded-full object-cover mb-5 bg-gold-soft;
+}
+@media (min-width: 640px) {
+  .avatar {
+    float: right;
+    margin: 0.3rem 0 0.5rem 1.25rem;
+    shape-outside: circle(50%) content-box;
+    shape-margin: 0.9rem;
+  }
+}
+
+/* Motion: ~150ms, only if the visitor allows it. */
+@media (prefers-reduced-motion: no-preference) {
+  .facade-play {
+    transition: background-color 150ms ease-out, transform 150ms ease-out;
+  }
+  .btn-gold {
+    transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out, opacity 150ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate {
+    @apply opacity-100 translate-y-0 transition-none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+.jump-links a, .credits summary {
+  @apply text-sm text-ink-muted hover:text-accent-strong transition-colors duration-200;
+}
+.credits summary {
+  @apply cursor-pointer w-fit;
 }

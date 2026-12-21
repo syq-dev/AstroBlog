@@ -1,0 +1,99 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+import FormattedDate from "@components/FormattedDate.astro";
+import BackToPrev from "@components/BackToPrev.astro";
+import VideoFacade from "@components/VideoFacade.astro";
+import NextHole from "@components/NextHole.astro";
+
+export async function getStaticPaths() {
+  const videos = (await getCollection("videos")).filter(v => !v.data.draft);
+  return videos.map((video) => ({ params: { slug: video.slug }, props: video }));
+}
+type Props = CollectionEntry<"videos">;
+
+const video = Astro.props;
+const { Content } = await video.render();
+const watch = `https://www.youtube.com/watch?v=${video.data.youtubeId}`;
+const stamp = (s: number) =>
+  `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+---
+
+<PageLayout title={video.data.title} description={video.data.description}>
+  <Container>
+    <div class="animate">
+      <BackToPrev href="/videos">Back to videos</BackToPrev>
+    </div>
+    <div class="space-y-10 mt-10">
+      <div class="animate space-y-2">
+        <h1 class="text-3xl leading-tight text-ink">{video.data.title}</h1>
+        <div class="text-sm text-ink-muted tabular-nums">
+          Episode {video.data.episode} &middot; {video.data.duration} &middot; <FormattedDate date={video.data.date} /> &middot; <Link href={watch} external>Watch on YouTube <span aria-hidden="true">&nearr;</span></Link>
+        </div>
+        <nav aria-label="On this page" class="jump-links flex gap-4 pt-1">
+          <a href="#chapters">Chapters</a>
+          {(video.data.sources.length > 0 || video.data.mentioned.length > 0) && <a href="#sources">Sources</a>}
+          {video.data.credits.length > 0 && <a href="#credits">Credits</a>}
+        </nav>
+      </div>
+
+      <div class="animate">
+        <VideoFacade id={video.data.youtubeId} title={video.data.title} thumb={video.data.thumb} duration={video.data.duration} eager />
+      </div>
+
+      <article class="animate"><Content /></article>
+
+      <section id="chapters" class="animate space-y-3 scroll-mt-24">
+        <h2 class="text-sm font-medium text-ink-muted">Chapters</h2>
+        <ol class="flex flex-col">
+          {video.data.chapters.map(c => (
+            <li class="border-b border-rule last:border-0">
+              <a
+                href={`${watch}&t=${c.t}s`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center gap-4 min-h-[44px] py-2 hover:text-accent-strong transition-colors duration-200 ease-in-out"
+              >
+                <span class="w-12 shrink-0 text-ink-muted tabular-nums group-hover:text-accent-strong">{stamp(c.t)}</span>
+                <span>{c.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div class="animate"><NextHole href={`${watch}#comments`} /></div>
+
+      <section id="sources" class="animate space-y-6 font-serif text-ink/85 scroll-mt-24">
+        {video.data.mentioned.length > 0 && (
+          <div class="space-y-2">
+            <h2 class="font-sans text-sm font-medium text-ink-muted">Mentioned in this video</h2>
+            <ul class="space-y-1">
+              {video.data.mentioned.map(l => <li>{l.href ? <Link href={l.href} external>{l.label}</Link> : l.label}</li>)}
+            </ul>
+          </div>
+        )}
+        {video.data.sources.length > 0 && (
+          <div class="space-y-2">
+            <h2 class="font-sans text-sm font-medium text-ink-muted">Sources</h2>
+            <ul class="space-y-1">
+              {video.data.sources.map(l => <li>{l.href ? <Link href={l.href} external>{l.label}</Link> : l.label}</li>)}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      {video.data.credits.length > 0 && (
+        <details id="credits" class="credits animate scroll-mt-24 font-serif text-ink/85">
+          <summary class="font-sans">Photo credits</summary>
+          <ul class="mt-2 space-y-1 text-sm">
+            {video.data.credits.map(c => <li>{c}</li>)}
+          </ul>
+        </details>
+      )}
+
+    </div>
+  </Container>
+</PageLayout>
